@@ -1,0 +1,257 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --mc-grass-top: #5d9e2f;
+  --mc-grass-side: #7ab648;
+  --mc-dirt: #8B6340;
+  --mc-stone: #828282;
+  --mc-stone-dark: #5a5a5a;
+  --mc-wood-plank: #9d7a4a;
+  --mc-wood-dark: #7a5c35;
+  --mc-cobblestone: #6e6e6e;
+  --mc-brick: #9e4a2e;
+  --mc-brick-dark: #7a3520;
+  --mc-glass: rgba(180, 220, 255, 0.3);
+  --mc-gold-block: #f0c030;
+  --mc-diamond-block: #5de0e0;
+  --mc-redstone: #c41010;
+  --mc-water: rgba(30, 80, 180, 0.7);
+
+  --mc-sky: #1a1a2e;
+  --mc-sky-day: #87ceeb;
+  --mc-hud-bg: rgba(0,0,0,0.7);
+  --mc-hud-border: #555;
+  --mc-text-main: #ffffff;
+  --mc-text-shadow: #3f3f3f;
+  --mc-hotbar-bg: rgba(0,0,0,0.8);
+  --mc-inventory-bg: #c6c6c6;
+  --mc-inventory-slot: #8b8b8b;
+  --mc-btn-normal: #8a8a8a;
+  --mc-btn-hover: #a0a0a0;
+  --mc-btn-active: #6a6a6a;
+  --mc-tooltip-bg: rgba(20,0,30,0.9);
+  --mc-tooltip-border: #5000a0;
+}
+
+* {
+  box-sizing: border-box;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  font-family: 'Press Start 2P', monospace;
+  background-color: var(--mc-sky);
+  color: var(--mc-text-main);
+  overflow-x: hidden;
+  font-size: 14px;
+}
+
+h1, h2, h3, h4, h5, h6, p, span, div, button, input, textarea, select, label, a, td, th {
+  font-family: 'Press Start 2P', monospace !important;
+}
+
+.mc-text {
+  text-shadow: 2px 2px 0px var(--mc-text-shadow);
+}
+
+.mc-btn {
+  font-family: 'Press Start 2P', monospace;
+  background-color: var(--mc-btn-normal);
+  border: none;
+  border-top: 3px solid #c8c8c8;
+  border-left: 3px solid #c8c8c8;
+  border-right: 3px solid #3a3a3a;
+  border-bottom: 3px solid #3a3a3a;
+  color: #e0e0e0;
+  text-shadow: 1px 1px 0 #3f3f3f;
+  cursor: pointer;
+  padding: 10px 20px;
+  font-size: 14px;
+  transition: all 0.1s;
+  text-transform: uppercase;
+}
+.mc-btn:hover {
+  filter: brightness(1.2);
+  border-top: 3px solid #e8e8e8;
+  border-left: 3px solid #e8e8e8;
+}
+.mc-btn:active {
+  border-top: 3px solid #3a3a3a;
+  border-left: 3px solid #3a3a3a;
+  border-right: 3px solid #c8c8c8;
+  border-bottom: 3px solid #c8c8c8;
+  transform: translateY(1px);
+}
+.mc-btn-primary {
+  background-color: #3a5e3a;
+  color: #a0ff80;
+}
+.mc-btn-danger {
+  background-color: #5e1a1a;
+  color: #ff8080;
+}
+.mc-btn-gold {
+  background-color: #8B7400;
+  color: #fff;
+}
+
+.mc-panel {
+  background-color: #c6c6c6;
+  border-top: 4px solid #ffffff;
+  border-left: 4px solid #ffffff;
+  border-right: 4px solid #555555;
+  border-bottom: 4px solid #555555;
+  padding: 16px;
+}
+
+.mc-panel-dark {
+  background-color: rgba(0,0,0,0.85);
+  border: 3px solid #555;
+  box-shadow: inset 0 0 0 1px #333;
+  padding: 16px;
+}
+
+.mc-slot {
+  background-color: #8b8b8b;
+  border-top: 2px solid #373737;
+  border-left: 2px solid #373737;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.mc-slot:hover {
+  background-color: #a0a0a0;
+}
+
+.mc-input {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 14px;
+  background-color: #000;
+  border: 3px solid #555;
+  color: #fff;
+  padding: 10px;
+  outline: none;
+  caret-color: #fff;
+  width: 100%;
+}
+.mc-input:focus {
+  border-color: #fff;
+}
+
+.mc-progress-bar {
+  height: 12px;
+  background-color: #373737;
+  border: 2px solid #000;
+  position: relative;
+  overflow: hidden;
+}
+.mc-progress-fill {
+  height: 100%;
+  transition: width 0.5s;
+  background: linear-gradient(90deg, #00ff88 0%, #00aa44 100%);
+}
+
+.block-grass {
+  background-color: var(--mc-grass-top);
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 4px, rgba(0,0,0,0.08) 4px, rgba(0,0,0,0.08) 5px),
+    repeating-linear-gradient(90deg, transparent, transparent 4px, rgba(0,0,0,0.08) 4px, rgba(0,0,0,0.08) 5px);
+}
+
+.block-stone {
+  background-color: var(--mc-stone);
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 8px, rgba(0,0,0,0.2) 8px, rgba(0,0,0,0.2) 10px),
+    repeating-linear-gradient(90deg, transparent, transparent 8px, rgba(0,0,0,0.2) 8px, rgba(0,0,0,0.2) 10px);
+}
+
+.block-brick {
+  background-color: var(--mc-brick);
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 12px, rgba(0,0,0,0.5) 12px, rgba(0,0,0,0.5) 14px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.5) 0px, rgba(0,0,0,0.5) 2px, transparent 2px, transparent 24px);
+}
+
+.block-wood {
+  background-color: var(--mc-wood-plank);
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 18px, rgba(0,0,0,0.3) 18px, rgba(0,0,0,0.3) 20px);
+}
+
+.floor-cobblestone {
+  background-color: var(--mc-cobblestone);
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 16px, rgba(255,255,255,0.1) 16px, rgba(255,255,255,0.1) 17px),
+    repeating-linear-gradient(90deg, transparent, transparent 16px, rgba(255,255,255,0.1) 16px, rgba(255,255,255,0.1) 17px);
+}
+
+.floor-gold {
+  background-color: #8B7400;
+  background-image:
+    repeating-conic-gradient(#8B7400 0% 25%, #C8A800 0% 50%) 0 0 / 16px 16px;
+}
+
+.bg-night-sky {
+  background: radial-gradient(ellipse at top, #1a1a2e 0%, #0a0a1a 100%);
+  position: relative;
+}
+.bg-night-sky::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, white, transparent),
+    radial-gradient(1px 1px at 40% 70%, white, transparent),
+    radial-gradient(1px 1px at 60% 20%, white, transparent),
+    radial-gradient(1px 1px at 80% 50%, white, transparent),
+    radial-gradient(1px 1px at 10% 80%, white, transparent),
+    radial-gradient(1px 1px at 90% 10%, white, transparent),
+    radial-gradient(1px 1px at 35% 45%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 75% 85%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 55% 60%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1px 1px at 15% 15%, rgba(255,255,255,0.9), transparent);
+  pointer-events: none;
+  background-size: 100% 100%;
+}
+
+.torch-light {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle, rgba(255, 200, 100, 0.6) 0%, transparent 70%);
+  pointer-events: none;
+  animation: flicker 2s infinite;
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; }
+}
+
+@keyframes mc-walk {
+  0%, 100% { transform: translateY(0); }
+  25% { transform: translateY(-2px) rotate(-3deg); }
+  75% { transform: translateY(-2px) rotate(3deg); }
+}
+
+.mc-walking {
+  animation: mc-walk 0.4s ease-in-out infinite;
+}
+
+.scrollbar-thin::-webkit-scrollbar { width: 6px; }
+.scrollbar-thin::-webkit-scrollbar-track { background: rgba(0,0,0,0.3); }
+.scrollbar-thin::-webkit-scrollbar-thumb { background-color: var(--mc-wood-dark); border: 1px solid #333; }
