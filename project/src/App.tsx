@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { HashRouter, Routes, Route } from 'react-router-dom';
 import { useCompanyData } from './hooks/useCompanyData';
 import Header from './components/Layout/Header';
 import CompanyMapPage from './pages/CompanyMapPage';
@@ -32,8 +32,8 @@ function AppContent() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <AppContent />
-    </BrowserRouter>
+    </HashRouter>
   );
 }
