@@ -9,6 +9,7 @@ import AuditPage from './pages/AuditPage';
 import ApoCommandPage from './pages/ApoCommandPage';
 import TikTokProjectPage from './pages/TikTokProjectPage';
 import NoteProjectPage from './pages/NoteProjectPage';
+import OpenClawGuidePage from './pages/OpenClawGuidePage';
 
 function AppContent() {
   useCompanyData();
@@ -25,6 +26,7 @@ function AppContent() {
         <Route path="/project/apo-command" element={<ApoCommandPage />} />
         <Route path="/project/tiktok" element={<TikTokProjectPage />} />
         <Route path="/project/note" element={<NoteProjectPage />} />
+        <Route path="/guide/openclaw" element={<OpenClawGuidePage />} />
       </Routes>
     </div>
   );

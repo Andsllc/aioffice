@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Plus } from 'lucide-react';
+import { Plus, BookOpen } from 'lucide-react';
 import { useCompanyStore } from '../stores/companyStore';
 import DepartmentRoom from '../components/World/DepartmentRoom';
 import ProjectRoom from '../components/World/ProjectRoom';
@@ -46,6 +46,23 @@ export default function CompanyMapPage() {
               >
                 <Plus size={20} className="text-white/30" />
                 <span className="text-[13px] text-white/30">新規PJ</span>
+              </button>
+            </div>
+          </div>
+
+          <GrassPath />
+
+          <div>
+            <div className="text-[14px] mc-text text-white/60 mb-2">ガイド</div>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <button
+                onClick={() => navigate('/guide/openclaw')}
+                className="mc-slot flex-col gap-2"
+                style={{ width: '100%', height: 'auto', minHeight: '120px', backgroundColor: '#2a1a3e' }}
+              >
+                <BookOpen size={24} className="text-[#ffd700]" />
+                <span className="text-[13px] text-[#ffd700] mc-text">OpenClaw</span>
+                <span className="text-[10px] text-white/50">構築ガイド</span>
               </button>
             </div>
           </div>
