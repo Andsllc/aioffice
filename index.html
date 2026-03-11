@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUCENT – FILLIN</title>
+<style>
+/* ===== RESET & GLOBAL ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Helvetica Neue", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  color: #333;
+  background: #fff;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+ul { list-style: none; }
+button { cursor: pointer; border: none; background: none; font: inherit; }
+
+/* ===== ANNOUNCEMENT BAR ===== */
+.announcement-bar {
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 40px;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  color: #333;
+}
+.announcement-bar span { font-weight: 600; }
+.announcement-bar a.cta-btn {
+  background: #4A90D9;
+  color: #fff;
+  padding: 4px 16px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  transition: opacity .2s;
+}
+.announcement-bar a.cta-btn:hover { opacity: .85; }
+
+/* ===== HEADER ===== */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  height: 70px;
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 100;
+  border-bottom: 1px solid #eee;
+}
+.header-logo img { height: 28px; }
+.header-nav { display: flex; gap: 28px; }
+.header-nav a {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #1a1a1a;
+  font-weight: 500;
+  position: relative;
+  transition: opacity .2s;
+}
+.header-nav a:hover { opacity: .6; }
+.header-nav .nav-item { position: relative; }
+.header-nav .nav-item .mega-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: -200px;
+  background: #fff;
+  border: 1px solid #eee;
+  padding: 30px 40px;
+  min-width: 700px;
+  z-index: 200;
+  box-shadow: 0 8px 24px rgba(0,0,0,.08);
+}
+.header-nav .nav-item:hover .mega-menu { display: flex; gap: 40px; }
+.mega-col h4 { font-size: 11px; color: #999; letter-spacing: .1em; margin-bottom: 12px; text-transform: none; }
+.mega-col a { display: block; font-size: 12px; padding: 3px 0; text-transform: none; letter-spacing: .02em; }
+.header-cart {
+  font-size: 12px;
+  color: #1a1a1a;
+  letter-spacing: .05em;
+}
+.hamburger { display: none; font-size: 24px; background: none; border: none; }
+.cart-icon-mobile { display: none; font-size: 20px; }
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 80vh;
+  overflow: hidden;
+}
+.hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-overlay {
+  position: absolute;
+  bottom: 60px;
+  left: 60px;
+  color: #fff;
+}
+.hero-overlay .sub {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 16px;
+  letter-spacing: .08em;
+  margin-bottom: 8px;
+  opacity: .9;
+}
+.hero-overlay .main {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 52px;
+  letter-spacing: .1em;
+  font-weight: 300;
+}
+
+/* ===== CONCEPT ===== */
+.concept {
+  padding: 100px 12%;
+}
+.concept h2 {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  margin-bottom: 28px;
+  color: #1a1a1a;
+}
+.concept p {
+  font-size: 14px;
+  color: #555;
+  line-height: 2;
+  max-width: 600px;
+}
+
+/* ===== PRODUCTS GRID ===== */
+.products-section {
+  padding: 40px 40px 80px;
+}
+.products-section h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 28px;
+  text-align: center;
+  margin-bottom: 40px;
+  font-weight: 400;
+  color: #1a1a1a;
+  letter-spacing: .06em;
+}
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+.product-card { text-align: left; }
+.product-card .img-wrap {
+  position: relative;
+  overflow: hidden;
+  background: #f8f8f8;
+  aspect-ratio: 1/1;
+}
+.product-card .img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity .4s;
+}
+.product-card .img-wrap .hover-img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.product-card:hover .img-wrap .hover-img { opacity: 1; }
+.product-card .info { padding: 12px 0; }
+.product-card .info .name {
+  font-size: 13px;
+  color: #1a1a1a;
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+.product-card .info .price {
+  font-size: 13px;
+}
+.product-card .info .price .sale {
+  font-weight: 700;
+  color: #000;
+  margin-right: 8px;
+}
+.product-card .info .price .original {
+  color: #999;
+  text-decoration: line-through;
+}
+.product-card .sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.product-card .sizes span {
+  font-size: 11px;
+  padding: 4px 10px;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  color: #555;
+  transition: all .2s;
+  cursor: pointer;
+}
+.product-card .sizes span:hover {
+  background: #1a1a1a;
+  color: #fff;
+  border-color: #1a1a1a;
+}
+
+/* ===== FEATURE SECTIONS ===== */
+.feature {
+  display: flex;
+  align-items: center;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 80px 40px;
+  gap: 60px;
+}
+.feature.reverse { flex-direction: row-reverse; }
+.feature .media { flex: 1; min-width: 0; position: relative; }
+.feature .media img, .feature .media video {
+  width: 100%;
+  border-radius: 2px;
+}
+.feature .media .big-number {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  font-size: 100px;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1;
+  letter-spacing: -.02em;
+  text-shadow: 0 2px 20px rgba(0,0,0,.2);
+}
+.feature .media .big-number small {
+  font-size: 40px;
+  font-weight: 700;
+}
+.feature .text { flex: 1; min-width: 0; }
+.feature .text h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 20px;
+  line-height: 1.7;
+}
+.feature .text p {
+  font-size: 14px;
+  color: #555;
+  line-height: 2;
+}
+.feature .text p strong {
+  color: #1a1a1a;
+}
+
+/* ===== GALLERY ===== */
+.gallery {
+  padding: 20px 40px 80px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.gallery-grid img {
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  width: 100%;
+  border-radius: 2px;
+}
+
+/* ===== NAV BAR (BOTTOM) ===== */
+.collection-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 18px 40px;
+  border-top: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e0e0e0;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.collection-nav .nav-logo { font-weight: 700; font-size: 14px; letter-spacing: .08em; }
+.collection-nav a {
+  font-size: 12px;
+  letter-spacing: .08em;
+  color: #555;
+  transition: color .2s;
+  flex-shrink: 0;
+}
+.collection-nav a:hover { color: #000; }
+
+/* ===== SUPPORT ===== */
+.support {
+  background: #f5f5f5;
+  padding: 60px 40px;
+}
+.support-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.support h2 {
+  text-align: center;
+  font-size: 16px;
+  letter-spacing: .15em;
+  margin-bottom: 8px;
+  color: #1a1a1a;
+}
+.support .support-desc {
+  text-align: center;
+  font-size: 13px;
+  color: #777;
+  margin-bottom: 40px;
+}
+.support-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  text-align: center;
+}
+.support-item .icon {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+.support-item h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 10px;
+}
+.support-item a {
+  font-size: 12px;
+  letter-spacing: .08em;
+  color: #555;
+  border-bottom: 1px solid #999;
+  padding-bottom: 2px;
+  transition: opacity .2s;
+}
+.support-item a:hover { opacity: .6; }
+
+/* ===== FOOTER ===== */
+.site-footer {
+  background: #1a1a1a;
+  color: #bbb;
+  padding: 60px 40px 30px;
+}
+.footer-columns {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto 40px;
+}
+.footer-col h4 {
+  font-size: 12px;
+  letter-spacing: .12em;
+  color: #fff;
+  margin-bottom: 16px;
+}
+.footer-col a, .footer-col p {
+  display: block;
+  font-size: 12px;
+  color: #aaa;
+  padding: 3px 0;
+  transition: color .2s;
+  line-height: 1.7;
+}
+.footer-col a:hover { color: #fff; }
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 30px;
+  border-top: 1px solid #333;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.footer-selectors { display: flex; gap: 16px; align-items: center; }
+.footer-selectors select {
+  background: #333;
+  color: #ccc;
+  border: 1px solid #555;
+  padding: 6px 12px;
+  font-size: 11px;
+  border-radius: 4px;
+}
+.footer-payments {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.footer-payments span {
+  background: #333;
+  color: #aaa;
+  font-size: 10px;
+  padding: 4px 8px;
+  border-radius: 3px;
+  letter-spacing: .02em;
+}
+.footer-social {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.footer-social a {
+  font-size: 11px;
+  color: #aaa;
+  transition: color .2s;
+}
+.footer-social a:hover { color: #fff; }
+.footer-copy {
+  width: 100%;
+  text-align: center;
+  font-size: 11px;
+  color: #777;
+  margin-top: 20px;
+}
+
+/* ===== POPUP ===== */
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.5);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s;
+}
+.popup-overlay.active { opacity: 1; pointer-events: all; }
+.popup {
+  background: #fff;
+  border-radius: 10px;
+  padding: 40px 32px;
+  max-width: 440px;
+  width: 90%;
+  text-align: center;
+  position: relative;
+}
+.popup .close-btn {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 20px;
+  color: #999;
+  cursor: pointer;
+}
+.popup .close-btn:hover { color: #333; }
+.popup .popup-logo {
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: .1em;
+  margin-bottom: 16px;
+}
+.popup .popup-sub {
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 6px;
+}
+.popup .popup-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 6px;
+  letter-spacing: .04em;
+}
+.popup .popup-desc {
+  font-size: 13px;
+  color: #777;
+  margin-bottom: 24px;
+}
+.popup .popup-cta {
+  display: block;
+  width: 85%;
+  margin: 0 auto 12px;
+  background: #4CAF50;
+  color: #fff;
+  padding: 14px 0;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: opacity .2s;
+}
+.popup .popup-cta:hover { opacity: .9; }
+.popup .popup-dismiss {
+  font-size: 12px;
+  color: #999;
+  cursor: pointer;
+}
+.popup .popup-dismiss:hover { color: #555; }
+
+/* ===== MOBILE MENU DRAWER ===== */
+.mobile-drawer {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: #fff;
+  z-index: 300;
+  padding: 60px 24px 24px;
+  overflow-y: auto;
+  flex-direction: column;
+  gap: 0;
+}
+.mobile-drawer.open { display: flex; }
+.mobile-drawer .close-drawer {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  font-size: 28px;
+  cursor: pointer;
+  color: #333;
+}
+.mobile-drawer a {
+  display: block;
+  font-size: 15px;
+  padding: 14px 0;
+  border-bottom: 1px solid #eee;
+  letter-spacing: .08em;
+  color: #1a1a1a;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .announcement-bar {
+    justify-content: center;
+    gap: 10px;
+    padding: 8px 16px;
+    font-size: 10px;
+  }
+  .announcement-bar a.cta-btn { font-size: 10px; padding: 3px 12px; }
+
+  .site-header { padding: 0 16px; height: 56px; }
+  .header-nav { display: none; }
+  .header-cart { display: none; }
+  .hamburger { display: block; }
+  .cart-icon-mobile { display: block; }
+  .header-logo img { height: 22px; }
+
+  .hero { height: 55vh; }
+  .hero-overlay { bottom: 30px; left: 24px; }
+  .hero-overlay .main { font-size: 32px; }
+  .hero-overlay .sub { font-size: 13px; }
+
+  .concept { padding: 50px 20px; }
+  .concept h2 { font-size: 20px; }
+  .concept p { font-size: 13px; }
+
+  .products-section { padding: 30px 16px 50px; }
+  .products-section h2 { font-size: 22px; margin-bottom: 24px; }
+  .products-grid { grid-template-columns: 1fr; gap: 32px; }
+
+  .feature {
+    flex-direction: column !important;
+    padding: 50px 20px;
+    gap: 30px;
+  }
+  .feature .media .big-number { font-size: 56px; bottom: 12px; left: 12px; }
+  .feature .media .big-number small { font-size: 24px; }
+  .feature .text h3 { font-size: 15px; }
+  .feature .text p { font-size: 13px; }
+
+  .gallery { padding: 10px 16px 50px; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+
+  .collection-nav { padding: 14px 16px; gap: 20px; }
+
+  .support { padding: 40px 20px; }
+  .support-grid { grid-template-columns: 1fr; gap: 24px; }
+
+  .footer-columns { grid-template-columns: 1fr; gap: 24px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+
+  .popup {
+    position: fixed;
+    bottom: 0;
+    border-radius: 12px 12px 0 0;
+    width: 100%;
+    max-width: 100%;
+  }
+  .popup-overlay { align-items: flex-end; }
+}
+</style>
+</head>
+<body>
+
+<!-- ① ANNOUNCEMENT BAR -->
+<div class="announcement-bar">
+  <span>WHITE DAY SALE</span>
+  <a href="/collections/white-day-campaign2026" class="cta-btn">今すぐチェック</a>
+</div>
+
+<!-- ② HEADER -->
+<header class="site-header">
+  <button class="hamburger" onclick="document.querySelector('.mobile-drawer').classList.add('open')" aria-label="Menu">&#9776;</button>
+  <a href="/" class="header-logo">
+    <img src="https://fillintokyo.com/cdn/shop/files/FILLIN_logo_without_TOKYO___220_85.png?width=220" alt="FILLIN">
+  </a>
+  <nav class="header-nav">
+    <a href="/">HOME</a>
+    <a href="/pages/about">ABOUT</a>
+    <div class="nav-item">
+      <a href="/collections/all-products">PRODUCTS</a>
+      <div class="mega-menu">
+        <div class="mega-col">
+          <h4>コレクションから探す</h4>
+          <a href="/collections/classic">CLASSIC</a>
+          <a href="/collections/lucent">LUCENT</a>
+          <a href="/collections/syphon">SYPHON</a>
+          <a href="/collections/moak">MOAK</a>
+          <a href="/collections/accole">ACCOLE</a>
+          <a href="/collections/novis">NOVIS</a>
+          <a href="/collections/homme">HOMME</a>
+          <a href="/collections/oslo">OSLO*</a>
+          <a href="/collections/unos">UNOS*</a>
+          <a href="/collections/lift-coresole">LIFT-CORE&#8482;SOLE</a>
+        </div>
+        <div class="mega-col">
+          <h4>カテゴリーから探す</h4>
+          <a href="/collections/all-products">全ての商品</a>
+          <a href="/collections/best-seller">人気アイテム</a>
+          <a href="/collections/sneaker">スニーカー</a>
+          <a href="/collections/leather-shoes">革靴｜レザーシューズ</a>
+          <a href="/collections/accessories">アクセサリー</a>
+        </div>
+        <div class="mega-col">
+          <h4>高さから探す</h4>
+          <a href="#">+5.5cm</a>
+          <a href="#">+6.5cm</a>
+          <a href="#">+7.0cm</a>
+        </div>
+        <div class="mega-col">
+          <h4>特徴から探す</h4>
+          <a href="#">ON/OFFでも履ける</a>
+          <a href="#">お手入れ簡単</a>
+          <a href="#">抜群の軽量性</a>
+          <a href="#">本皮を使用</a>
+        </div>
+      </div>
+    </div>
+    <a href="/collections/outlet">OUTLET</a>
+    <div class="nav-item">
+      <a href="/pages/conceptstore">STORE</a>
+      <div class="mega-menu" style="min-width:200px;left:-40px;">
+        <div class="mega-col">
+          <a href="/pages/conceptstore">CONCEPT STORE</a>
+          <a href="/pages/stockists">STOCKISTS</a>
+        </div>
+      </div>
+    </div>
+    <a href="/pages/contact">CONTACT</a>
+  </nav>
+  <a href="/cart" class="header-cart">カート &yen;0 (0)</a>
+  <a href="/cart" class="cart-icon-mobile" aria-label="Cart">&#128722;</a>
+</header>
+
+<!-- MOBILE DRAWER -->
+<div class="mobile-drawer">
+  <span class="close-drawer" onclick="this.parentElement.classList.remove('open')">&times;</span>
+  <a href="/">HOME</a>
+  <a href="/pages/about">ABOUT</a>
+  <a href="/collections/all-products">PRODUCTS</a>
+  <a href="/collections/classic">CLASSIC</a>
+  <a href="/collections/lucent">LUCENT</a>
+  <a href="/collections/syphon">SYPHON</a>
+  <a href="/collections/moak">MOAK</a>
+  <a href="/collections/accole">ACCOLE</a>
+  <a href="/collections/novis">NOVIS</a>
+  <a href="/collections/homme">HOMME</a>
+  <a href="/collections/outlet">OUTLET</a>
+  <a href="/pages/conceptstore">CONCEPT STORE</a>
+  <a href="/pages/stockists">STOCKISTS</a>
+  <a href="/pages/contact">CONTACT</a>
+</div>
+
+<!-- ③ HERO -->
+<section class="hero">
+  <img src="https://fillintokyo.com/cdn/shop/files/DSC00119_bacc08be-57a3-4f5c-abdb-6af70b4a0bfb.jpg?width=2000" alt="LUCENT Collection Hero">
+  <div class="hero-overlay">
+    <div class="sub">products</div>
+    <div class="main">LUCENT</div>
+  </div>
+</section>
+
+<!-- ④ CONCEPT -->
+<section class="concept">
+  <h2>DRESS YOUR MOOD.</h2>
+  <p>ミニマルで柔らかな曲線が、ヒトのシルエットをより美しく魅せる一足。</p>
+  <br>
+  <p>都市の照明を美しく反射するよう設計された浮遊感のあるソールが、+7.0CMのスタイルアップをもたらします。</p>
+</section>
+
+<!-- ⑤ PRODUCTS (1st) -->
+<section class="products-section">
+  <h2>Products</h2>
+  <div class="products-grid">
+
+    <!-- LUCENT WHITE -->
+    <a href="/products/lucent-white" class="product-card">
+      <div class="img-wrap">
+        <img src="https://fillintokyo.com/cdn/shop/files/P1012643.jpg?width=800" alt="LUCENT WHITE">
+        <img class="hover-img" src="https://fillintokyo.com/cdn/shop/files/19_43a90a47-d55e-47d7-8be4-0cc5ee93bad4.png?width=800" alt="LUCENT WHITE hover">
+      </div>
+      <div class="info">
+        <div class="name">LUCENT｜WHITE<br>LUCENT｜WHITE</div>
+        <div class="price"><span class="sale">&yen;16,830 JPY</span><span class="original">&yen;19,800 JPY</span></div>
+        <div class="sizes">
+          <span>23.0cm</span><span>24.0cm</span><span>25.0cm</span><span>26.0cm</span><span>27.0cm</span><span>28.0cm</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- LUCENT BLACK -->
+    <a href="/products/lucent-black" class="product-card">
+      <div class="img-wrap">
+        <img src="https://fillintokyo.com/cdn/shop/files/P1012657.jpg?width=800" alt="LUCENT BLACK">
+        <img class="hover-img" src="https://fillintokyo.com/cdn/shop/files/20_0295f190-24b5-4cab-b45c-3130ec1ac7d2.png?width=800" alt="LUCENT BLACK hover">
+      </div>
+      <div class="info">
+        <div class="name">LUCENT｜BLACK<br>LUCENT｜BLACK</div>
+        <div class="price"><span class="sale">&yen;16,830 JPY</span><span class="original">&yen;19,800 JPY</span></div>
+        <div class="sizes">
+          <span>23.0cm</span><span>24.0cm</span><span>25.0cm</span><span>26.0cm</span><span>27.0cm</span><span>28.0cm</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- LUCENT WHITE & BLACK -->
+    <a href="/products/lucent-white-black" class="product-card">
+      <div class="img-wrap">
+        <img src="https://fillintokyo.com/cdn/shop/files/SCA9766-Edit-2.jpg?width=800" alt="LUCENT WHITE & BLACK">
+        <img class="hover-img" src="https://fillintokyo.com/cdn/shop/files/21_0037e06f-1888-459e-a3ba-7d11b39e54de.png?width=800" alt="LUCENT W&B hover">
+      </div>
+      <div class="info">
+        <div class="name">LUCENT｜WHITE &amp; BLACK<br>LUCENT｜WHITE &amp; BLACK</div>
+        <div class="price"><span class="sale">&yen;16,830 JPY</span><span class="original">&yen;19,800 JPY</span></div>
+        <div class="sizes">
+          <span>23.0cm</span><span>24.0cm</span><span>25.0cm</span><span>26.0cm</span><span>27.0cm</span><span>28.0cm</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- LUCENT BLACK (Sole:WHITE) -->
+    <a href="/products/lucent-black-sole-white" class="product-card">
+      <div class="img-wrap">
+        <img src="https://fillintokyo.com/cdn/shop/files/LUCENT_BLACK_Sole-WHITE_1_c07e86ca-a765-4582-99f3-c130eee57717.jpg?width=800" alt="LUCENT BLACK Sole WHITE">
+        <img class="hover-img" src="https://fillintokyo.com/cdn/shop/files/7.0cm.jpg?width=800" alt="LUCENT BLACK Sole WHITE hover">
+      </div>
+      <div class="info">
+        <div class="name">LUCENT｜BLACK (Sole:WHITE)<br>LUCENT｜BLACK (Sole:WHITE)</div>
+        <div class="price"><span class="sale">&yen;13,860 JPY</span><span class="original">&yen;19,800 JPY</span></div>
+        <div class="sizes">
+          <span>23.0cm</span><span>24.0cm</span><span>25.0cm</span><span>26.0cm</span><span>27.0cm</span><span>28.0cm</span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- ⑥ FEATURE: +7.0CM -->
+<section class="feature">
+  <div class="media">
+    <img src="https://fillintokyo.com/cdn/shop/files/7.0cm_LUCENT23-07.jpg?width=1200" alt="+7.0cm">
+    <div class="big-number">7.0 <small>CM</small></div>
+  </div>
+  <div class="text">
+    <h3>洗練されたシルエットを作り出す<br>+7.0CMのスタイルアップ効果</h3>
+    <p>浮遊感のあるソール形状やこだわり抜いたシルエットから、外観からは想像もつかない＋7.0cm*&#178;&#8318; のスタイルアップを実現しました。有機的でありつつもミニマムで美しい造形が、歩く姿をより一層輝かせます</p>
+  </div>
+</section>
+
+<!-- ⑦ FEATURE: MARSHMALLOW SOLE -->
+<section class="feature reverse">
+  <div class="media">
+    <video poster="https://fillintokyo.com/cdn/shop/files/preview_images/f0b65561a22c4ee1889891aab7ae9bb2.thumbnail.0000000000_1200x.jpg?width=1200" autoplay muted loop playsinline>
+      <source src="https://fillintokyo.com/cdn/shop/files/f0b65561a22c4ee1889891aab7ae9bb2.HD-720p-3.0Mbps-67215932.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="text">
+    <h3>独自特許技術搭載<br>衝撃を60%軽減するマシュマロソール</h3>
+    <p>「靴の底が厚いと疲れやすい」</p>
+    <br>
+    <p>その常識を変えるため、FILLINは3年間、履き心地だけを研究してきました。たどり着いたのが、独自に開発した特許構造の衝撃吸収インソール。</p>
+    <br>
+    <p>足を置いた瞬間、マシュマロのようにやわらかく沈み、<strong>歩行時の衝撃を60％以上軽減。</strong>適度な反発力により、長時間歩いても疲れにくい履き心地を実現しました。さらに、2.0cmの厚みを持たせながらも、歩行に合わせてなだらかに沈む設計により、自然な重心移動をサポート。</p>
+    <br>
+    <p>「ラクなのに、盛れる」その両立こそが、FILLINが辿り着いた答えです。</p>
+  </div>
+</section>
+
+<!-- ⑧ FEATURE: DESIGN -->
+<section class="feature">
+  <div class="media">
+    <img src="https://fillintokyo.com/cdn/shop/files/230625_fillin12530-2_0a086c7c-1d7f-4043-9652-898b881e2a8d.jpg?width=1200" alt="造形美">
+  </div>
+  <div class="text">
+    <h3>足元に美しい陰影を落とす<br>柔らかな造形</h3>
+    <p>彫刻的な美しさを意識した なめらかな曲面は、照明設計のようなアプローチで、緻密な調整の上に制作されました。多種多様な光源から美しい反射を追求して見えてきた "都市を歩くヒト" 。</p>
+    <br>
+    <p>眩い街の明かりの中で、柔らかに光を纏うよう設計されたその造形から 「LUCENT」 と名付けられた、足元からヒトを美しく魅せる一足です。</p>
+  </div>
+</section>
+
+<!-- ⑨ FEATURE: OUTSOLE -->
+<section class="feature reverse">
+  <div class="media">
+    <img src="https://fillintokyo.com/cdn/shop/files/P1012755-Edit_643ce6f0-29c2-4357-ad58-0c2938d09ad3.jpg?width=1200" alt="アウトソール">
+  </div>
+  <div class="text">
+    <h3>最先端の軽量素材で独自開発した<br>アウトソール</h3>
+    <p>従来素材の重量を見直し、最先端素材｜IP-EVAを採用することでプラットフォームソールの大幅な軽量化を実現。</p>
+    <br>
+    <p>機能性の追求により、長く着用しても疲れにくいファーリーな歩き心地に仕上がりました。</p>
+  </div>
+</section>
+
+<!-- ⑩ FEATURE: MICROFIBER LEATHER -->
+<section class="feature">
+  <div class="media">
+    <img src="https://fillintokyo.com/cdn/shop/files/230625_fillin12518_e172c8c6-dd0d-46dc-ac65-597e2dc40ae6.jpg?width=1200" alt="MICROFIBERレザー">
+  </div>
+  <div class="text">
+    <h3>最高水準の素材｜MICROFIBERレザーを採用</h3>
+    <p>従来レザーの弱点を改善し、美しい風合い優れた耐久性/耐水性/通気性/抗菌性を実現しました。</p>
+    <br>
+    <p>簡単なお手入れで長く快適に着用可能です。</p>
+  </div>
+</section>
+
+<!-- ⑪ GALLERY -->
+<section class="gallery">
+  <div class="gallery-grid">
+    <img src="https://fillintokyo.com/cdn/shop/files/230625_fillin11591_f8623a51-54f2-4abc-8ce1-2a246d547243.jpg?width=800" alt="Lifestyle 1">
+    <img src="https://fillintokyo.com/cdn/shop/files/230625_fillin11714-Edit.jpg?width=800" alt="Lifestyle 2">
+    <img src="https://fillintokyo.com/cdn/shop/files/230625_fillin9628-Edit-2.jpg?width=800" alt="Lifestyle 3">
+    <img src="https://fillintokyo.com/cdn/shop/files/230625_fillin9812_0ad78198-aab1-462d-af82-0b3ccf367d90.jpg?width=800" alt="Lifestyle 4">
+    <img src="https://fillintokyo.com/cdn/shop/files/P1012657.jpg?width=800" alt="Product 5">
+    <img src="https://fillintokyo.com/cdn/shop/files/P1012643.jpg?width=800" alt="Product 6">
+  </div>
+</section>
+
+<!-- ⑫ PRODUCTS (2nd - repeat) -->
+<section class="products-section">
+  <h2>Products</h2>
+  <div class="products-grid">
+
+    <a href="/products/lucent-white" class="product-card">
+      <div class="img-wrap">
+        <img src="https://fillintokyo.com/cdn/shop/files/P1012643.jpg?width=800" alt="LUCENT WHITE">
+        <img class="hover-img" src="https://fillintokyo.com/cdn/shop/files/19_43a90a47-d55e-47d7-8be4-0cc5ee93bad4.png?width=800" alt="">
+      </div>
+      <div class="info">
+        <div class="name">LUCENT｜WHITE<br>LUCENT｜WHITE</div>
+        <div class="price"><span class="sale">&yen;16,830 JPY</span><span class="original">&yen;19,800 JPY</span></div>
+        <div class="sizes">
+          <span>23.0cm</span><span>24.0cm</span><span>25.0cm</span><span>26.0cm</span><span>27.0cm</span><span>28.0cm</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="/products/lucent-black" class="product-card">
+      <div class="img-wrap">
+        <img src="https://fillintokyo.com/cdn/shop/files/P1012657.jpg?width=800" alt="LUCENT BLACK">
+        <img class="hover-img" src="https://fillintokyo.com/cdn/shop/files/20_0295f190-24b5-4cab-b45c-3130ec1ac7d2.png?width=800" alt="">
+      </div>
+      <div class="info">
+        <div class="name">LUCENT｜BLACK<br>LUCENT｜BLACK</div>
+        <div class="price"><span class="sale">&yen;16,830 JPY</span><span class="original">&yen;19,800 JPY</span></div>
+        <div class="sizes">
+          <span>23.0cm</span><span>24.0cm</span><span>25.0cm</span><span>26.0cm</span><span>27.0cm</span><span>28.0cm</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="/products/lucent-white-black" class="product-card">
+      <div class="img-wrap">
+        <img src="https://fillintokyo.com/cdn/shop/files/SCA9766-Edit-2.jpg?width=800" alt="LUCENT WHITE & BLACK">
+        <img class="hover-img" src="https://fillintokyo.com/cdn/shop/files/21_0037e06f-1888-459e-a3ba-7d11b39e54de.png?width=800" alt="">
+      </div>
+      <div class="info">
+        <div class="name">LUCENT｜WHITE &amp; BLACK<br>LUCENT｜WHITE &amp; BLACK</div>
+        <div class="price"><span class="sale">&yen;16,830 JPY</span><span class="original">&yen;19,800 JPY</span></div>
+        <div class="sizes">
+          <span>23.0cm</span><span>24.0cm</span><span>25.0cm</span><span>26.0cm</span><span>27.0cm</span><span>28.0cm</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="/products/lucent-black-sole-white" class="product-card">
+      <div class="img-wrap">
+        <img src="https://fillintokyo.com/cdn/shop/files/LUCENT_BLACK_Sole-WHITE_1_c07e86ca-a765-4582-99f3-c130eee57717.jpg?width=800" alt="LUCENT BLACK Sole WHITE">
+        <img class="hover-img" src="https://fillintokyo.com/cdn/shop/files/7.0cm.jpg?width=800" alt="">
+      </div>
+      <div class="info">
+        <div class="name">LUCENT｜BLACK (Sole:WHITE)<br>LUCENT｜BLACK (Sole:WHITE)</div>
+        <div class="price"><span class="sale">&yen;13,860 JPY</span><span class="original">&yen;19,800 JPY</span></div>
+        <div class="sizes">
+          <span>23.0cm</span><span>24.0cm</span><span>25.0cm</span><span>26.0cm</span><span>27.0cm</span><span>28.0cm</span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- ⑬ COLLECTION NAV -->
+<nav class="collection-nav">
+  <span class="nav-logo">FILLIN</span>
+  <a href="/collections/lucent">LUCENT</a>
+  <a href="/collections/accole">Amuse</a>
+  <a href="/collections/classic">Classic</a>
+  <a href="/collections/syphon">Loom</a>
+  <a href="/collections/moak">MOAK</a>
+  <a href="/collections/novis">NOVIS</a>
+  <a href="/collections/homme">HOMME</a>
+  <a href="/collections/oslo">OSLO</a>
+  <a href="/collections/unos">UNOS</a>
+</nav>
+
+<!-- ⑭ SUPPORT -->
+<section class="support">
+  <div class="support-inner">
+    <h2>SUPPORT</h2>
+    <p class="support-desc">FILLINでは、お客様が安心して商品をご購入していただけるよう、さまざまなサポートをおこなっております。</p>
+    <div class="support-grid">
+      <div class="support-item">
+        <div class="icon">&#128666;</div>
+        <h3>送料無料</h3>
+        <a href="/policies/shipping-policy">LEARN MORE</a>
+      </div>
+      <div class="support-item">
+        <div class="icon">&#128260;</div>
+        <h3>14日間サイズ交換無料</h3>
+        <a href="/pages/サイズ交換-返品-1">LEARN MORE</a>
+      </div>
+      <div class="support-item">
+        <div class="icon">&#128205;</div>
+        <h3>店舗でのご試着</h3>
+        <a href="/pages/stockists">LEARN MORE</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑯ FOOTER -->
+<footer class="site-footer">
+  <div class="footer-columns">
+    <div class="footer-col">
+      <h4>MENU</h4>
+      <a href="/">HOME</a>
+      <a href="/collections/all-products">PRODUCTS</a>
+      <a href="/pages/about">ABOUT</a>
+      <a href="/pages/contact">CONTACT</a>
+      <a href="/pages/conceptstore">STORE</a>
+    </div>
+    <div class="footer-col">
+      <h4>SUPPORT</h4>
+      <a href="/policies/legal-notice">特定商取引法に基づく表記</a>
+      <a href="/policies/privacy-policy">プライバシーポリシー</a>
+      <a href="/policies/refund-policy">返金ポリシー</a>
+      <a href="/policies/terms-of-service">利用規約</a>
+      <a href="/policies/shipping-policy">配送ポリシー</a>
+      <a href="/pages/return-and-size-exchange">サイズ交換・返品</a>
+    </div>
+    <div class="footer-col">
+      <h4>CONTACT</h4>
+      <a href="https://lin.ee/pKq1bKm" target="_blank" rel="noopener">LINE IDを連携する</a>
+      <p>FILLIN公式LINEアカウントとLINE IDを連携でサポートを受けることができます。</p>
+    </div>
+    <div class="footer-col">
+      <h4>ABOUT</h4>
+      <p>"LIGHT YOU UP MORE"</p>
+      <p>「自分磨きを応援し、あなたの輝きをより引き出したい。」これがFILLINのPHILOSOPHYです。</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-selectors">
+      <select aria-label="言語">
+        <option>日本語</option>
+        <option>English</option>
+        <option>简体中文</option>
+        <option>한국어</option>
+      </select>
+      <select aria-label="国・通貨">
+        <option>日本 (JP &yen;)</option>
+        <option>シンガポール (SG $)</option>
+        <option>フィリピン (PH ₱)</option>
+        <option>マレーシア (MY RM)</option>
+      </select>
+    </div>
+    <div class="footer-payments">
+      <span>American Express</span>
+      <span>Apple Pay</span>
+      <span>Google Pay</span>
+      <span>JCB</span>
+      <span>Mastercard</span>
+      <span>PayPal</span>
+      <span>Shop Pay</span>
+      <span>Visa</span>
+    </div>
+    <div class="footer-social">
+      <a href="https://x.com/FillinStaff" target="_blank" rel="noopener">Twitter(X)</a>
+      <a href="https://www.tiktok.com/@fillin_staff" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.instagram.com/fillin_footwear/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://youtube.com/@fillinstaff" target="_blank" rel="noopener">YouTube</a>
+    </div>
+    <div class="footer-copy">&copy; FILLIN 2026</div>
+  </div>
+</footer>
+
+<!-- ⑮ POPUP -->
+<div class="popup-overlay" id="popupOverlay">
+  <div class="popup">
+    <span class="close-btn" onclick="closePopup()">&times;</span>
+    <div class="popup-logo">FILLIN</div>
+    <p class="popup-sub">LINE公式アカウント 新規友達登録限定で</p>
+    <div class="popup-title">Get 10% OFF</div>
+    <p class="popup-desc">クーポンコードをゲット</p>
+    <a href="https://lin.ee/pKq1bKm" class="popup-cta" target="_blank" rel="noopener">今すぐ友だちになってゲット</a>
+    <div class="popup-dismiss" onclick="closePopup()">今はしない / No thanks</div>
+  </div>
+</div>
+
+<script>
+// Show popup after 3 seconds
+setTimeout(function() {
+  document.getElementById('popupOverlay').classList.add('active');
+}, 3000);
+
+function closePopup() {
+  document.getElementById('popupOverlay').classList.remove('active');
+}
+
+// Close popup on overlay click
+document.getElementById('popupOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closePopup();
+});
+</script>
+
+</body>
+</html>
